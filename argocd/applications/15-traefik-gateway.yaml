@@ -1,0 +1,70 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: traefik-gateway
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "15"
+spec:
+  project: default
+  source:
+    repoURL: https://traefik.github.io/charts
+    chart: traefik
+    targetRevision: 43.0.0
+    helm:
+      releaseName: traefik
+      skipCrds: true
+      valuesObject:
+        deployment:
+          dnsPolicy: ClusterFirstWithHostNet
+        hostNetwork: true
+        nodeSelector:
+          kubernetes.io/hostname: ms-worker-1
+        updateStrategy:
+          type: Recreate
+          rollingUpdate: null
+        service:
+          enabled: false
+        ingressClass:
+          enabled: false
+        providers:
+          kubernetesCRD:
+            enabled: false
+          kubernetesIngress:
+            enabled: false
+          kubernetesGateway:
+            enabled: true
+            statusAddress:
+              ip: 127.0.0.1
+        gateway:
+          name: traefik-gateway
+          listeners:
+            web:
+              port: 18081
+              protocol: HTTP
+              namespacePolicy:
+                from: All
+        ports:
+          traefik:
+            hostPort: 8080
+            hostIP: 127.0.0.1
+          web:
+            enabled: false
+          websecure:
+            enabled: false
+          metrics:
+            enabled: false
+          local:
+            port: 18081
+            hostPort: 18081
+            hostIP: 127.0.0.1
+        metrics:
+          prometheus: null
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: traefik
+  syncPolicy:
+    automated:
+      enabled: false
+    syncOptions:
+      - CreateNamespace=true
