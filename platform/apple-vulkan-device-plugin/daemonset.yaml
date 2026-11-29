@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: apple-vulkan-device-plugin
+  namespace: kube-system
+spec:
+  selector:
+    matchLabels:
+      app: apple-vulkan-device-plugin
+  template:
+    metadata:
+      labels:
+        app: apple-vulkan-device-plugin
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector:
+        kubernetes.io/hostname: ms-gpu
+      containers:
+        - name: plugin
+          image: docker.io/squat/generic-device-plugin@sha256:dba6b8b7f652aeb51750957148b007fb3e9963fd1e0f2f7cf03f7bbb9ca09a82
+          args:
+            - --device
+            - '{"name":"apple-vulkan","groups":[{"count":2,"paths":[{"path":"/dev/dri/card0"},{"path":"/dev/dri/renderD128"}]}]}'
+          resources:
+            requests:
+              cpu: 25m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - name: device-plugins
+              mountPath: /var/lib/kubelet/device-plugins
+            - name: dri
+              mountPath: /dev/dri
+              readOnly: true
+      volumes:
+        - name: device-plugins
+          hostPath:
+            path: /var/lib/kubelet/device-plugins
+            type: Directory
+        - name: dri
+          hostPath:
+            path: /dev/dri
+            type: Directory
