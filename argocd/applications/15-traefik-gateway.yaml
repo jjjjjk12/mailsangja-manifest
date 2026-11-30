@@ -16,13 +16,24 @@ spec:
       skipCrds: true
       values: |
         deployment:
+          kind: DaemonSet
           dnsPolicy: ClusterFirstWithHostNet
         hostNetwork: true
-        nodeSelector:
-          kubernetes.io/hostname: ms-worker-1
+        affinity:
+          nodeAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+              nodeSelectorTerms:
+                - matchExpressions:
+                    - key: kubernetes.io/hostname
+                      operator: In
+                      values:
+                        - ms-worker-1
+                        - ms-worker-2
         updateStrategy:
-          type: Recreate
-          rollingUpdate: null
+          type: RollingUpdate
+          rollingUpdate:
+            maxUnavailable: 1
+            maxSurge: 0
         service:
           enabled: false
         ingressClass:
