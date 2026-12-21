@@ -20,8 +20,6 @@ spec:
   syncPolicy:
     automated:
       enabled: false
-      prune: true
-      selfHeal: true
     syncOptions:
       - ServerSideApply=true
       - SkipDryRunOnMissingResource=true
