@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mailsangja-models
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "35"
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/jjjjjk12/mailsangja-manifest.git
+    targetRevision: main
+    path: apps/models
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: mailsangja-models
+  syncPolicy:
+    automated:
+      enabled: false
+    syncOptions:
+      - CreateNamespace=true
