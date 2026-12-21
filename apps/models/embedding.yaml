@@ -45,8 +45,10 @@ spec:
         - name: ghcr-pull
       containers:
         - name: embedding
-          image: ghcr.io/ggml-org/llama.cpp:server-vulkan-b9570
+          image: ghcr.io/unsuman/fedora-vgpu-llama@sha256:bc178266945dc706ef26e2cdb36c1b7e39edf33d79eb44aac46e0398aac1d591
           imagePullPolicy: IfNotPresent
+          command:
+            - /usr/bin/llama-server
           args:
             - --model
             - /models/Qwen3-Embedding-0.6B-Q8_0.gguf
