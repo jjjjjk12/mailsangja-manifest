@@ -1,0 +1,94 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: llm
+  namespace: mailsangja-models
+  labels:
+    app.kubernetes.io/name: mailsangja-models
+    app.kubernetes.io/component: llm
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: mailsangja-models
+    app.kubernetes.io/component: llm
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm
+  namespace: mailsangja-models
+  labels:
+    app.kubernetes.io/name: mailsangja-models
+    app.kubernetes.io/component: llm
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mailsangja-models
+      app.kubernetes.io/component: llm
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: mailsangja-models
+        app.kubernetes.io/component: llm
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector:
+        kubernetes.io/hostname: ms-gpu
+      imagePullSecrets:
+        - name: ghcr-pull
+      containers:
+        - name: llm
+          image: ghcr.io/unsuman/fedora-vgpu-llama@sha256:bc178266945dc706ef26e2cdb36c1b7e39edf33d79eb44aac46e0398aac1d591
+          imagePullPolicy: IfNotPresent
+          command:
+            - /usr/bin/llama-server
+          args:
+            - --model
+            - /models/Qwen3-0.6B-Q8_0.gguf
+            - --alias
+            - Qwen/Qwen3-0.6B
+            - --device
+            - Vulkan0
+            - --gpu-layers
+            - "all"
+            - --ctx-size
+            - "4096"
+            - --parallel
+            - "1"
+            - --host
+            - 0.0.0.0
+            - --port
+            - "8080"
+          ports:
+            - name: http
+              containerPort: 8080
+          resources:
+            limits:
+              devic.es/apple-vulkan: 1
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+          volumeMounts:
+            - name: weights
+              mountPath: /models
+              readOnly: true
+      volumes:
+        - name: weights
+          image:
+            reference: ghcr.io/jjjjjk12/mailsangja-llm-model@sha256:f19c66e55b2aa70b686ee5f28b143019fc2ecee83cd2656f141135debf69c541
+            pullPolicy: IfNotPresent
