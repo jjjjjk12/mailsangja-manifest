@@ -7,70 +7,74 @@ metadata:
     argocd.argoproj.io/sync-wave: "15"
 spec:
   project: default
-  source:
-    repoURL: https://traefik.github.io/charts
-    chart: traefik
-    targetRevision: 43.0.0
-    helm:
-      releaseName: traefik
-      skipCrds: true
-      values: |
-        deployment:
-          kind: DaemonSet
-          dnsPolicy: ClusterFirstWithHostNet
-        hostNetwork: true
-        affinity:
-          nodeAffinity:
-            requiredDuringSchedulingIgnoredDuringExecution:
-              nodeSelectorTerms:
-                - matchExpressions:
-                    - key: kubernetes.io/hostname
-                      operator: In
-                      values:
-                        - ms-worker-1
-                        - ms-worker-2
-        updateStrategy:
-          type: RollingUpdate
-          rollingUpdate:
-            maxUnavailable: 1
-            maxSurge: 0
-        service:
-          enabled: false
-        ingressClass:
-          enabled: false
-        providers:
-          kubernetesCRD:
+  sources:
+    - repoURL: https://traefik.github.io/charts
+      chart: traefik
+      targetRevision: 43.0.0
+      helm:
+        releaseName: traefik
+        skipCrds: true
+        values: |
+          deployment:
+            kind: DaemonSet
+            dnsPolicy: ClusterFirstWithHostNet
+          hostNetwork: true
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                  - matchExpressions:
+                      - key: kubernetes.io/hostname
+                        operator: In
+                        values:
+                          - ms-worker-1
+                          - ms-worker-2
+          updateStrategy:
+            type: RollingUpdate
+            rollingUpdate:
+              maxUnavailable: 1
+              maxSurge: 0
+          service:
             enabled: false
-          kubernetesIngress:
+          ingressClass:
             enabled: false
-          kubernetesGateway:
-            enabled: true
-            statusAddress:
-              ip: 127.0.0.1
-        gateway:
-          name: traefik-gateway
-          listeners:
+          providers:
+            kubernetesCRD:
+              enabled: false
+            kubernetesIngress:
+              enabled: false
+            kubernetesGateway:
+              enabled: true
+              statusAddress:
+                ip: 127.0.0.1
+          gateway:
+            name: traefik-gateway
+            listeners:
+              web:
+                port: 18081
+                protocol: HTTP
+                namespacePolicy:
+                  from: All
+          ports:
+            traefik:
+              hostPort: 8080
+              hostIP: 127.0.0.1
             web:
+              enabled: false
+            websecure:
+              enabled: false
+            metrics:
+              enabled: false
+            local:
               port: 18081
-              protocol: HTTP
-              namespacePolicy:
-                from: All
-        ports:
-          traefik:
-            hostPort: 8080
-            hostIP: 127.0.0.1
-          web:
-            enabled: false
-          websecure:
-            enabled: false
+              hostPort: 18081
+              hostIP: 127.0.0.1
           metrics:
-            enabled: false
-          local:
-            port: 18081
-            hostPort: 18081
-            hostIP: 127.0.0.1
-        metrics:
-          prometheus: null
+            prometheus: null
+    - repoURL: https://github.com/jjjjjk12/mailsangja-manifest.git
+      targetRevision: main
+      path: platform/argocd-ingress
+
   destination:
     server: https://kubernetes.default.svc
     namespace: traefik
