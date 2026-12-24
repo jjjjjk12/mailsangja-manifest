@@ -49,7 +49,7 @@ spec:
               until nc -z rabbitmq 5672; do sleep 2; done
       containers:
         - name: core
-          image: ghcr.io/mailsangja/mailsangja-core:sha-e235b0ed79a50acac99ea8cf6ff7697b4116c39b
+          image: ghcr.io/jjjjjk12/mailsangja-core:sha-aeda3a11259f9e522d7c5019897990c573fa2026
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

@@ -42,17 +42,18 @@ data:
   AI_PGVECTOR_ID_TYPE: UUID
   AI_PGVECTOR_INITIALIZE_SCHEMA: "true"
   AI_CHAT_PROVIDER: openai
-  AI_DEFAULT_MODEL: openai/gpt-5.3-chat
-  MAIL_DRAFT_MODEL: openai/gpt-5.3-chat
-  LABEL_SUGGESTION_MODEL: deepseek/deepseek-v4-flash
-  REPLY_DRAFT_SUGGESTION_MODEL: deepseek/deepseek-v4-flash
-  AI_ALLOWED_MODELS: deepseek/deepseek-v4-flash,deepseek/deepseek-v4-pro,xiaomi/mimo-v2.5,xiaomi/mimo-v2.5-pro,minimax/minimax-m3,moonshotai/kimi-k2.5,qwen/qwen3.7-plus,google/gemini-3-flash-preview,google/gemini-3.1-pro-preview,openai/gpt-5.4-mini,openai/gpt-5.3-chat,openai/gpt-5.5,anthropic/claude-haiku-4.5,anthropic/claude-sonnet-4.6,x-ai/grok-4.3
-  OPENAI_BASE_URL: https://openrouter.ai/api/v1
-  OPENAI_CHAT_BASE_URL: https://openrouter.ai/api/v1
-  OPENAI_CHAT_MODEL: openai/gpt-5.3-chat
-  OPENAI_EMBEDDING_BASE_URL: http://100.64.82.60:8000/v1
+  AI_DEFAULT_MODEL: Qwen/Qwen3-0.6B
+  MAIL_DRAFT_MODEL: Qwen/Qwen3-0.6B
+  LABEL_SUGGESTION_MODEL: Qwen/Qwen3-0.6B
+  REPLY_DRAFT_SUGGESTION_MODEL: Qwen/Qwen3-0.6B
+  AI_ALLOWED_MODELS: Qwen/Qwen3-0.6B
+  OPENAI_BASE_URL: http://llm.mailsangja-models.svc.cluster.local:8080/v1
+  OPENAI_CHAT_BASE_URL: http://llm.mailsangja-models.svc.cluster.local:8080/v1
+  OPENAI_CHAT_MODEL: Qwen/Qwen3-0.6B
+  OPENAI_EMBEDDING_BASE_URL: http://embedding.mailsangja-models.svc.cluster.local:8080/v1
+  OPENAI_API_KEY: local-unused
   OPENAI_EMBEDDING_MODEL: Qwen/Qwen3-Embedding-0.6B
-  GOOGLE_CLIENT_ID: 16783463112-j9jbrm43cil9hr8tv5jefgnt48ueqpdr.apps.googleusercontent.com
+  GOOGLE_CLIENT_ID: 362945456828-5v313popmt2808t821184t8hhm9qesr5.apps.googleusercontent.com
   MAIL_TASK_EXCHANGE: mailsangja.mail.task
   MAIL_TASK_DLX_EXCHANGE: mailsangja.mail.task.dlx
   MAIL_TASK_TTL: 30m
@@ -85,13 +86,13 @@ data:
   GOOGLE_PUBSUB_PUSH_OIDC_JWK_SET_URI: https://www.googleapis.com/oauth2/v3/certs
   GOOGLE_PUBSUB_PUSH_OIDC_ALLOWED_ISSUER_1: https://accounts.google.com
   GOOGLE_PUBSUB_PUSH_OIDC_ALLOWED_ISSUER_2: accounts.google.com
-  GOOGLE_PUBSUB_PUSH_OIDC_AUDIENCE: https://mail-api.ajou.app/api/v1/gmail/push
-  GOOGLE_PUBSUB_PUSH_OIDC_ALLOWED_SERVICE_ACCOUNT_EMAIL: mailsangja-pub-sub@mailsangja.iam.gserviceaccount.com
+  GOOGLE_PUBSUB_PUSH_OIDC_AUDIENCE: https://mailsangja.jinkang.dev/api/v1/gmail/push
+  GOOGLE_PUBSUB_PUSH_OIDC_ALLOWED_SERVICE_ACCOUNT_EMAIL: gmail-push-local@mailsanjga.iam.gserviceaccount.com
   GOOGLE_TOKEN_URI: https://oauth2.googleapis.com/token
-  GOOGLE_REDIRECT_URI: https://mail-api.ajou.app/api/v1/mail-accounts/google/callback
+  GOOGLE_REDIRECT_URI: http://localhost:8080/api/v1/mail-accounts/google/callback
   GOOGLE_CONNECT_TIMEOUT: 3s
   GOOGLE_READ_TIMEOUT: 5s
-  GOOGLE_GMAIL_WATCH_TOPIC_NAME: projects/mailsangja/topics/mail
+  GOOGLE_GMAIL_WATCH_TOPIC_NAME: projects/mailsanjga/topics/mail
   GOOGLE_GMAIL_WATCH_URI: https://gmail.googleapis.com/gmail/v1/users/me/watch
   GOOGLE_GMAIL_WATCH_CONNECT_TIMEOUT: 3s
   GOOGLE_GMAIL_WATCH_READ_TIMEOUT: 5s
@@ -111,7 +112,8 @@ data:
   GOOGLE_GMAIL_HISTORY_URI: https://gmail.googleapis.com/gmail/v1/users/me/history
   GOOGLE_GMAIL_HISTORY_CONNECT_TIMEOUT: 3s
   GOOGLE_GMAIL_HISTORY_READ_TIMEOUT: 5s
-  CALLBACK_REDIRECT_URI: https://mail.ajou.app/mail/inbox
+  CALLBACK_REDIRECT_URI: https://mail.localhost/mail/inbox
+  FCM_ENABLED: "false"
   MAILSANGJA_FCM_SERVICE_ACCOUNT_KEY_PATH: ""
   MAILSANGJA_FCM_LOGO_IMAGE_URL: https://mail.ajou.app/android-chrome-512x512.png
   MAILSANGJA_FCM_THREAD_DETAIL_URL_TEMPLATE: https://mail.ajou.app/mail/inbox?thread={threadId}&message={messageId}
