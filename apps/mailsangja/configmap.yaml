@@ -15,7 +15,7 @@ data:
   RABBITMQ_USERNAME: mailsangja
   RABBITMQ_VHOST: mailsangja
   TZ: Asia/Seoul
-  PGDATA: /var/lib/postgresql
+  PGDATA: /var/lib/postgresql/pgdata
   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Seoul
   LOGGING_STRUCTURED_FORMAT_CONSOLE: logstash
   MANAGEMENT_TRACING_EXPORT_OTLP_ENABLED: "true"
