@@ -20,13 +20,13 @@ data:
   LOGGING_STRUCTURED_FORMAT_CONSOLE: logstash
   MANAGEMENT_TRACING_EXPORT_OTLP_ENABLED: "true"
   MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT: http://alloy:4318/v1/traces
-  API_DOMAIN: mail-api.localhost
+  API_DOMAIN: localhost
   GRAFANA_ADMIN_USER: admin
   GRAFANA_ROOT_URL: http://mail-grafana.localhost/
   GRAFANA_SERVE_FROM_SUB_PATH: "false"
   WORKER_PORT: "8081"
-  CORS_ALLOWED_ORIGINS: http://mail-api.localhost,https://mail.ajou.app,https://mail.localhost
-  INBOX_API_BASE_URI: http://mail-api.localhost
+  CORS_ALLOWED_ORIGINS: http://localhost:3000
+  INBOX_API_BASE_URI: http://localhost:8080
   INBOX_PAGE_SIZE: "50"
   MULTIPART_MAX_FILE_SIZE: 10MB
   MULTIPART_MAX_REQUEST_SIZE: 20MB
@@ -112,11 +112,11 @@ data:
   GOOGLE_GMAIL_HISTORY_URI: https://gmail.googleapis.com/gmail/v1/users/me/history
   GOOGLE_GMAIL_HISTORY_CONNECT_TIMEOUT: 3s
   GOOGLE_GMAIL_HISTORY_READ_TIMEOUT: 5s
-  CALLBACK_REDIRECT_URI: https://mail.localhost/mail/inbox
+  CALLBACK_REDIRECT_URI: http://localhost:3000/mail/inbox
   FCM_ENABLED: "false"
   MAILSANGJA_FCM_SERVICE_ACCOUNT_KEY_PATH: ""
-  MAILSANGJA_FCM_LOGO_IMAGE_URL: https://mail.ajou.app/android-chrome-512x512.png
-  MAILSANGJA_FCM_THREAD_DETAIL_URL_TEMPLATE: https://mail.ajou.app/mail/inbox?thread={threadId}&message={messageId}
+  MAILSANGJA_FCM_LOGO_IMAGE_URL: http://localhost:3000/android-chrome-512x512.png
+  MAILSANGJA_FCM_THREAD_DETAIL_URL_TEMPLATE: http://localhost:3000/mail/inbox?thread={threadId}&message={messageId}
   LABEL_DEBOUNCE_SECONDS: "20"
   LABEL_DEBOUNCE_SCHEDULER_DELAY: "10"
   LABEL_DEBOUNCE_RATE_LIMIT_WINDOW: "60"

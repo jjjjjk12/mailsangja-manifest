@@ -57,7 +57,9 @@ spec:
                   from: All
           ports:
             traefik:
-              hostPort: 8080
+              # Lima forwards the admin listener to the Mac. Reserve 8080 for the API.
+              port: 18080
+              hostPort: 18080
               hostIP: 127.0.0.1
             web:
               enabled: false
